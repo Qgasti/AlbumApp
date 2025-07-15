@@ -1,0 +1,38 @@
+﻿@model IEnumerable<AlbumApp.Models.TAlbums>
+
+@{
+    ViewData["Title"] = "Gallery";
+}
+
+<h1>Gallery</h1>
+
+<div class="row">
+    <div class="col-12 col-md-4 mb-4">
+        <a asp-action="CreateAlbum" asp-controller="Admin" class="text-decoration-none">
+            <div class="card h-100" style="width:100%; cursor:pointer;">
+                <div class="card-body">
+                    <h5 class="card-title text-center">新增相簿</h5>
+                </div>
+            </div>
+        </a>
+    </div>
+    @foreach (var album in Model)
+    {
+        <div class="col-12 col-md-4 mb-4">
+            <a asp-action="Album" asp-controller="Home" asp-route-id="@album.Id" class="text-decoration-none">
+                <div class="card" style="width:100%;">
+                    @{
+                        var cover = album.Photos.FirstOrDefault();
+                        var imgSrc = cover != null ? Url.Content($"~/Albums/{album.Title}/{cover.FileName}") : Url.Content("~/images/no-image.png");
+                    }
+                    <img src="@imgSrc" class="card-img-top" alt="@album.Title">
+                    <div class="card-body">
+                        <h5 class="card-title">@album.Title</h5>
+                        <p class="card-text">@album.Description</p>
+                        <p class="card-text"><small class="text-muted">Created on @album.DateCreated.ToString("yyyy-MM-dd")</small></p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    }
+</div>

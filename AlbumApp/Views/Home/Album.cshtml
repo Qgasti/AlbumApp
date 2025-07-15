@@ -1,0 +1,24 @@
+﻿@model AlbumApp.Models.TAlbums
+
+<h1>@Model.Title</h1>
+<h2>@Model.Description</h2>
+<h3>Created on @(Model.DateCreated).</h3>
+
+<div class="row">
+    @foreach (var photo in Model.Photos)
+    {
+        <div class="col-12 col-md-4 mb-4">
+            <a asp-action="Photo" asp-controller="Home"
+               asp-route-albumId="@Model.Id"
+               asp-route-photoId="@photo.Id"
+               class="text-decoration-none">
+                <div class="card" style="width:100%;">
+                    @{
+                        var imgSrc = Url.Content($"~/Albums/{Model.Title}/{photo.FileName}");
+                    }
+                    <img src="@imgSrc" class="card-img-top" alt="@Model.Title">
+                </div>
+            </a>
+        </div>
+    }
+</div>

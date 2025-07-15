@@ -1,0 +1,64 @@
+﻿@model AlbumApp.Models.PhotoViewModel
+
+<a style="font-size:30px"
+   asp-action="Album"
+   asp-route-Id="@Model.Album.Id">&lt; @Model.Album.Title</a>
+<div class="row" style="height:70vh; max-height:70vh;">
+    <div class="col-8 d-flex align-items-center justify-content-center" style="height:100%;">
+        <div class="text-center" style="height:100%; width:100%;">
+            <img src="~/Albums/@Model.Photo.Album.Title/@Model.Photo.FileName"
+                 alt="@Model.Photo.Title"
+                 style="max-height:100%; max-width:100%; display:block; margin:auto;" />
+            <div class="mt-3">
+                @if (Model.PrevPhotoId != null)
+                {
+                    <a class="btn btn-primary"
+                       asp-action="Photo" asp-route-photoId="@Model.PrevPhotoId"
+                       id="prevBtn">上一張</a>
+                }
+                else
+                {
+                    <a class="btn btn-secondary">上一張</a>
+                }
+                @if (Model.NextPhotoId != null)
+                {
+                    <a class="btn btn-primary"
+                       asp-action="Photo" asp-route-photoId="@Model.NextPhotoId"
+                       id="nextBtn">下一張</a>
+                }
+                else
+                {
+                    <a class="btn btn-secondary">下一張</a>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-4">
+        <h3>@Model.Photo.Title</h3>
+        <h3>@Model.Photo.Description</h3>
+        <h3>@Model.Photo.Camera</h3>
+        <h3>@Model.Photo.Lens &#64;@Model.Photo.FocalLength</h3>
+        <h3>ISO @Model.Photo.Iso</h3>
+        <h3>@Model.Photo.ExposureTime</h3>
+        @* <p><small>拍攝日期：@Model.Photo.DateShot?.ToString("yyyy-MM-dd")</small></p> *@
+        <p><small>上傳日期：@Model.Photo.DateUploaded.ToString("yyyy-MM-dd")</small></p>
+    </div>
+</div>
+
+
+<script>
+    document.addEventListener('keydown', function (event) {
+        if (event.key === "ArrowLeft") {
+            var prevBtn = document.getElementById('prevBtn');
+            if (prevBtn) {
+                window.location = prevBtn.href;
+            }
+        }
+        if (event.key === "ArrowRight") {
+            var nextBtn = document.getElementById('nextBtn');
+            if (nextBtn) {
+                window.location = nextBtn.href;
+            }
+        }
+    });
+</script>
