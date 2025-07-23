@@ -1,38 +1,102 @@
 ﻿@model IEnumerable<AlbumApp.Models.TAlbums>
 
 @{
-    ViewData["Title"] = "Gallery";
+    ViewData["Title"] = "相簿總覽";
 }
+<style>
+    .album-card {
+        transition: box-shadow 0.2s;
+    }
 
-<h1>Gallery</h1>
+        .album-card:hover {
+            box-shadow: 0 0 0.5rem #8884;
+        }
+
+            .album-card:hover .album-menu {
+                display: block !important;
+            }
+    /* 桌面：hover 時才顯示 */
+    .album-menu {
+        display: none;
+        z-index: 2;
+    }
+
+    .album-card:hover .album-menu {
+        display: block !important;
+    }
+    /* 行動裝置：永遠顯示 */
+    @@media (hover: none) and (pointer: coarse) {
+        .album-menu {
+            display: block !important;
+        }
+    }
+</style>
+<h1>相簿總覽</h1>
 
 <div class="row">
-    <div class="col-12 col-md-4 mb-4">
-        <a asp-action="CreateAlbum" asp-controller="Admin" class="text-decoration-none">
-            <div class="card h-100" style="width:100%; cursor:pointer;">
-                <div class="card-body">
-                    <h5 class="card-title text-center">新增相簿</h5>
-                </div>
-            </div>
-        </a>
-    </div>
-    @foreach (var album in Model)
+    @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
     {
-        <div class="col-12 col-md-4 mb-4">
-            <a asp-action="Album" asp-controller="Home" asp-route-id="@album.Id" class="text-decoration-none">
-                <div class="card" style="width:100%;">
-                    @{
-                        var cover = album.Photos.FirstOrDefault();
-                        var imgSrc = cover != null ? Url.Content($"~/Albums/{album.Title}/{cover.FileName}") : Url.Content("~/images/no-image.png");
-                    }
-                    <img src="@imgSrc" class="card-img-top" alt="@album.Title">
-                    <div class="card-body">
-                        <h5 class="card-title">@album.Title</h5>
-                        <p class="card-text">@album.Description</p>
-                        <p class="card-text"><small class="text-muted">Created on @album.DateCreated.ToString("yyyy-MM-dd")</small></p>
+        <div class="col-6 col-md-3 col-xl-2 mb-3">
+            <a asp-action="CreateAlbum" asp-controller="Admin" class="text-decoration-none text-dark">
+                <div class="card" style="width:200px; height:300px; align-items:center; justify-content:center; overflow:hidden; margin:auto; border:dashed">
+                    <div class="card-body d-flex flex-column justify-content-center align-items-center">
+                        <span style="font-size:2rem;">&#43;</span>
+                        <span>新增相簿</span>
                     </div>
                 </div>
             </a>
         </div>
     }
+    @foreach (var album in Model)
+    {
+        <div class="col-6 col-md-3 col-xl-2 mb-3">
+            <div class="album-card card position-relative" style="width:200px; height:400px; margin:auto; border:hidden">
+                @{
+                    var cover = album.Photos.FirstOrDefault();
+                    var imgSrc = cover != null ? Url.Content($"~/Albums/{album.Title}/{cover.FileName}") : Url.Content("~/images/no-image.png");
+                }
+                <div style="flex:1 1 auto; width:100%; display:flex; align-items:center; justify-content:center;">
+                    <img src="@imgSrc"
+                         style="max-width:100%; max-height:100%; object-fit:contain; display:block;"
+                         alt="@album.Title">
+                </div>
+                <div style="width:100%; margin-top:auto; margin-left:5px;">
+                    <h4 class="card-title">@album.Title</h4>
+                    <p class="card-text" style="margin-bottom: 4px;">
+                        @Html.Raw(string.IsNullOrWhiteSpace(album.Description) ? "&nbsp;" : album.Description)
+                    </p>
+                    <p class="card-text" style="margin-bottom: 0px;">
+                        <small class="text-muted">Created on @album.DateCreated.ToString("yyyy-MM-dd")</small>
+                    </p>
+                </div>
+                <!-- "..."按鈕與下拉選單 -->
+                @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                {
+                    <div class="album-menu dropdown position-absolute top-0 end-0 m-2" style="display:none;">
+                        <button class="btn btn-light btn-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span style="font-size:1rem; padding-left:3px; padding-right:3px">&#8230;</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" asp-action="EditAlbum" asp-controller="Admin" asp-route-id="@album.Id">編輯</a>
+                            </li>
+                            <li>
+                                <form class="dropdown-item text-danger"
+                                   asp-action="DeleteAlbum"
+                                   asp-controller="Admin"
+                                   asp-route-id="@album.Id"
+                                   method="post"
+                                   onsubmit="return confirm('確定要刪除這個相簿嗎？');">
+                                   刪除
+                               </form>
+                            </li>
+                        </ul>
+                    </div>
+
+                }
+                <a asp-action="Album" asp-controller="Home" asp-route-id="@album.Id" class="stretched-link"></a>
+            </div>
+        </div>
+    }
 </div>
+

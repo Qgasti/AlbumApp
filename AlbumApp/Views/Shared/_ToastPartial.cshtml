@@ -1,6 +1,7 @@
 ﻿@if (TempData["SuccessMessage"] != null)
 {
-    <div id="liveToast" class="toast align-items-center text-white bg-success border-0 top-0 end-0 mt-1 position-absolute" role="alert" aria-live="assertive" aria-atomic="true">
+    <div id="liveToastSuccess" class="toast align-items-center text-white bg-success border-0 end-0 mt-1 position-fixed"
+         role="alert" aria-live="assertive" aria-atomic="true" style="top:60px; z-index:1080;">
         <div class="d-flex">
             <div class="toast-body">
                 @TempData["SuccessMessage"]
@@ -8,16 +9,18 @@
             <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
         </div>
     </div>
-
     <script>
-        var toastLiveExample = document.getElementById('liveToast');
-        var toast = new bootstrap.Toast(toastLiveExample);
-        toast.show();
+        var toastSuccess = document.getElementById('liveToastSuccess');
+        if (toastSuccess) {
+            var bsToastSuccess = new bootstrap.Toast(toastSuccess, { delay: 3000 });
+            bsToastSuccess.show();
+        }
     </script>
 }
 @if (TempData["ErrorMessage"] != null)
 {
-    <div id="liveToast" class="toast align-items-center text-white bg-danger border-0 top-0 end-0 mt-1 position-absolute" role="alert" aria-live="assertive" aria-atomic="true">
+    <div id="liveToastError" class="toast align-items-center text-white bg-danger border-0 end-0 mt-1 position-fixed"
+         role="alert" aria-live="assertive" aria-atomic="true" style="top:60px; z-index:1080;">
         <div class="d-flex">
             <div class="toast-body">
                 @TempData["ErrorMessage"]
@@ -26,8 +29,10 @@
         </div>
     </div>
     <script>
-        var toastLiveExample = document.getElementById('liveToast');
-        var toast = new bootstrap.Toast(toastLiveExample);
-        toast.show();
+        var toastError = document.getElementById('liveToastError');
+        if (toastError) {
+            var bsToastError = new bootstrap.Toast(toastError, { delay: 3000 });
+            bsToastError.show();
+        }
     </script>
 }

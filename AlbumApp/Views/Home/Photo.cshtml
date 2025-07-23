@@ -1,6 +1,10 @@
 ﻿@model AlbumApp.Models.PhotoViewModel
 
-<a style="font-size:30px"
+@{
+    ViewData["Title"] = "相片詳情";
+}
+<a class="btn btn-primary"
+   style="font-size:30px"
    asp-action="Album"
    asp-route-Id="@Model.Album.Id">&lt; @Model.Album.Title</a>
 <div class="row" style="height:70vh; max-height:70vh;">

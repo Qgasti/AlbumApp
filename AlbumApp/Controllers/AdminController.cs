@@ -56,6 +56,7 @@ namespace AlbumApp.Controllers
                     CookieAuthenticationDefaults.AuthenticationScheme,
                     new ClaimsPrincipal(claimsIdentity),
                     authProperties);
+                TempData["SuccessMessage"] = "登入成功";
                 if (member.Role == "Admin")
                 {
                     return RedirectToAction("Manage");
@@ -64,12 +65,14 @@ namespace AlbumApp.Controllers
             }
 
             ViewBag.ErrorMessage = "Invalid username or password.";
+            TempData["ErrorMessage"] = "登入失敗";
             return View();
         }
 
         public async Task<IActionResult> Logout()
         {
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            TempData["SuccessMessage"] = "登出成功";
             return RedirectToAction("Gallery", "Home");
         }
 
@@ -95,10 +98,55 @@ namespace AlbumApp.Controllers
                 await _context.Albums.AddAsync(album);
                 await _context.SaveChangesAsync();
                 await UploadPhotosAsync(formFiles, album);
-
-                return RedirectToAction("Manage");
+                TempData["SuccessMessage"] = "建立相簿成功";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "相簿建立失敗，請檢查輸入資料是否正確";
+                return View(album);
             }
             return View(album);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UploadPhoto(int albumId, List<IFormFile> formFiles)
+        {
+            var album = await _context.Albums.FindAsync(albumId);
+            if (album == null)
+            {
+                return NotFound();
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "上傳失敗，相簿已被刪除或不存在";
+            }
+            await UploadPhotosAsync(formFiles, album);
+            TempData["SuccessMessage"] = "上傳照片成功";
+            return RedirectToAction("Album", "Home", new { id = albumId });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> DeletePhoto(int photoId, int albumId)
+        {
+            // 刪除邏輯
+
+            var photo = await _context.Photos.FindAsync(photoId);
+            if (photo != null)
+            {
+                _context.Photos.Remove(photo);
+                string photoPath = Path.Combine(_path, albumId.ToString(), photo.FileName);
+                if (System.IO.File.Exists(photoPath))
+                {
+                    System.IO.File.Delete(photoPath);
+                }
+                await _context.SaveChangesAsync();
+                TempData["SuccessMessage"] = "刪除照片成功";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "照片不存在或已被刪除";
+            }
+            return RedirectToAction("Album", "Home", new { id = albumId });
         }
 
         private async Task UploadPhotosAsync(List<IFormFile> formFiles, TAlbums album)
@@ -164,7 +212,8 @@ namespace AlbumApp.Controllers
             }
         }
 
-        public IActionResult Delete(int id)
+        [HttpPost]
+        public IActionResult DeleteAlbum(int id)
         {
             var album = _context.Albums.Find(id);
             if (album != null)
@@ -188,8 +237,35 @@ namespace AlbumApp.Controllers
                     _context.Photos.Remove(photo);
                 }
                 _context.SaveChanges();
+                TempData["SuccessMessage"] = "刪除相簿成功";
             }
-            return RedirectToAction("Manage");
+            else
+            {
+                TempData["ErrorMessage"] = "相簿不存在或已被刪除";
+            }
+            return RedirectToAction("Gallery", "Home");
+        }
+
+        public IActionResult EditAlbum(int id)
+        {
+            var album = _context.Albums.Find(id);
+            if (album == null)
+            {
+                return NotFound();
+            }
+            return View(album);
+        }
+
+        [HttpPost]
+        public IActionResult EditAlbum(TAlbums album)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.Albums.Update(album);
+                _context.SaveChanges();
+                return RedirectToAction("Gallery", "Home");
+            }
+            return RedirectToAction("Gallery", "Home");
         }
     }
 }

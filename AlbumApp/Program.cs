@@ -8,7 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-/*var connectionString = 
+/*var connectionString =
     $"Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=" +
     $"{builder.Environment.ContentRootPath}\\App_Data\\AlbumDb.mdf;" +
     $"Integrated Security=True;Trusted_Connection=True;TrustServerCertificate=True;";
@@ -26,14 +26,15 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
         options.LoginPath = "/Admin/Login";
         options.AccessDeniedPath = "/Home/Gallery";
+        options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
     });
 builder.Services.Configure<FormOptions>(options =>
 {
-    options.MultipartBodyLengthLimit = 104857600; // 100MB
+    options.MultipartBodyLengthLimit = long.MaxValue;
 });
 builder.WebHost.ConfigureKestrel(serverOptions =>
 {
-    serverOptions.Limits.MaxRequestBodySize = 104857600; // 100MB
+    serverOptions.Limits.MaxRequestBodySize = long.MaxValue;
 });
 var app = builder.Build();
 
