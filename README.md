@@ -1,4 +1,4 @@
-# AlbumApp
+# AlbumApp (個人練習使用)
 
 ## 介紹
 
