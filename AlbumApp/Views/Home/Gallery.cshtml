@@ -1,4 +1,4 @@
-﻿@model IEnumerable<AlbumApp.Models.TAlbums>
+@model IEnumerable<AlbumApp.Models.TAlbums>
 
 @{
     ViewData["Title"] = "相簿總覽";
@@ -87,7 +87,9 @@
                                    asp-route-id="@album.Id"
                                    method="post"
                                    onsubmit="return confirm('確定要刪除這個相簿嗎？');">
-                                   刪除
+                                    <button type="submit" class="dropdown-item text-danger" style="background:none; border:none; padding:0; width:100%; text-align:left;">
+                                        刪除
+                                    </button>
                                </form>
                             </li>
                         </ul>

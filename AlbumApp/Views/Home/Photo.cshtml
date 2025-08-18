@@ -1,4 +1,4 @@
-﻿@model AlbumApp.Models.PhotoViewModel
+@model AlbumApp.Models.PhotoViewModel
 
 @{
     ViewData["Title"] = "相片詳情";
@@ -42,6 +42,7 @@
         <h3>@Model.Photo.Description</h3>
         <h3>@Model.Photo.Camera</h3>
         <h3>@Model.Photo.Lens &#64;@Model.Photo.FocalLength</h3>
+        <h3>@Model.Photo.Apature</h3>
         <h3>ISO @Model.Photo.Iso</h3>
         <h3>@Model.Photo.ExposureTime</h3>
         @* <p><small>拍攝日期：@Model.Photo.DateShot?.ToString("yyyy-MM-dd")</small></p> *@

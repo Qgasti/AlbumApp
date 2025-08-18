@@ -1,4 +1,4 @@
-﻿using AlbumApp.Models;
+using AlbumApp.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
@@ -103,9 +103,9 @@ namespace AlbumApp.Controllers
             else
             {
                 TempData["ErrorMessage"] = "相簿建立失敗，請檢查輸入資料是否正確";
-                return View(album);
+                return RedirectToAction("Gallery", "Home");
             }
-            return View(album);
+            return RedirectToAction("Gallery", "Home");
         }
 
         [HttpPost]
