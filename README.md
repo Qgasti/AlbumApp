@@ -24,6 +24,8 @@ AlbumApp 是一個相簿管理系統，提供使用者上傳、瀏覽、管理�
 
 ## 展示截圖
 
-![截圖1](./screenshot1.png)
+![截圖1](./screenshot1.png
+![截圖2](./screenshot2.png)
+![截圖3](./screenshot3.png)
 
 ---
